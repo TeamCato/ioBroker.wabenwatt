@@ -43,6 +43,11 @@ jobs:
       matrix:
         node-version: [22.x, 24.x]
         os: [ubuntu-latest, windows-latest, macos-latest]
+        # macOS runners are scarce and often time out in the queue; one Node
+        # version there is enough to catch platform issues.
+        exclude:
+          - os: macos-latest
+            node-version: 22.x
 
     steps:
       - uses: ioBroker/testing-action-adapter@v1
