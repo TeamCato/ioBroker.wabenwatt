@@ -23,7 +23,7 @@
     "url": "https://github.com/TeamCato/ioBroker.wabenwatt.git"
   },
   "engines": {
-    "node": ">= 20"
+    "node": ">= 22"
   },
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3"
@@ -37,12 +37,12 @@
     "@iobroker/dev-server": "^0.8.0",
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.4",
-    "@tsconfig/node20": "^20.1.11",
+    "@tsconfig/node22": "^22.0.7",
     "@types/chai": "^4.3.20",
     "@types/chai-as-promised": "^7.1.8",
     "@types/iobroker": "npm:@iobroker/types@^8.0.0",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^20.19.43",
+    "@types/node": "^22.20.7",
     "rimraf": "^6.1.4",
     "source-map-support": "^0.5.21",
     "ts-node": "^10.9.2",
