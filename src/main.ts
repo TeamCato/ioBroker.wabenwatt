@@ -4,7 +4,7 @@
  */
 
 import * as utils from '@iobroker/adapter-core';
-import { InvalidTokenError, WabenwattClient } from './lib/client';
+import { InvalidTokenError, WabenwattClient, userAgent } from './lib/client';
 import { isDeviceType, type DeviceType } from './lib/device-types';
 import type { DataPoint, DataPointSource, ReadingConfig, ReportPayload } from './lib/readings';
 import {
@@ -40,6 +40,7 @@ class Wabenwatt extends utils.Adapter {
     private running = false;
     private stopped = false;
     private lastStatus: Status | undefined;
+    private controllerVersion: string | undefined;
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'wabenwatt' });
@@ -56,6 +57,7 @@ class Wabenwatt extends utils.Adapter {
         return new WabenwattClient({
             token,
             marker: this.marker,
+            userAgent: userAgent(this.marker, this.controllerVersion, process.versions.node),
             // For local tests against a non-production API only.
             reportUrl: process.env.WABENWATT_REPORT_URL || undefined,
             whoamiUrl: process.env.WABENWATT_WHOAMI_URL || undefined,
@@ -82,6 +84,7 @@ class Wabenwatt extends utils.Adapter {
 
     private async onReady(): Promise<void> {
         await this.setState('info.connection', false, true);
+        this.controllerVersion = await this.readControllerVersion();
 
         const token = (this.config.token ?? '').trim();
         const config = this.readingConfig();
@@ -143,6 +146,18 @@ class Wabenwatt extends utils.Adapter {
             return;
         }
         this.timer = this.setInterval(() => void tick(), REPORT_INTERVAL_MS);
+    }
+
+    /** Version of the js-controller this instance runs on, for the User-Agent. */
+    private async readControllerVersion(): Promise<string | undefined> {
+        try {
+            const host = await this.getForeignObjectAsync(`system.host.${this.host}`);
+            const version =
+                host?.common && 'installedVersion' in host.common ? host.common.installedVersion : undefined;
+            return typeof version === 'string' ? version : undefined;
+        } catch {
+            return undefined;
+        }
     }
 
     private dataPointSource(): DataPointSource {

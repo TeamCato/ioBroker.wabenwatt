@@ -24,7 +24,8 @@ __export(client_exports, {
   WHOAMI_URL: () => WHOAMI_URL,
   WabenwattClient: () => WabenwattClient,
   WabenwattError: () => WabenwattError,
-  parseWhoami: () => parseWhoami
+  parseWhoami: () => parseWhoami,
+  userAgent: () => userAgent
 });
 module.exports = __toCommonJS(client_exports);
 var import_device_types = require("./device-types");
@@ -45,6 +46,13 @@ class InvalidTokenError extends WabenwattError {
     this.name = "InvalidTokenError";
   }
 }
+function userAgent(marker, controllerVersion, nodeVersion) {
+  const host = [
+    controllerVersion ? `ioBroker js-controller/${controllerVersion}` : "ioBroker",
+    `node/${nodeVersion}`
+  ];
+  return `${marker} (${host.join("; ")})`;
+}
 class WabenwattClient {
   constructor(options) {
     this.options = options;
@@ -57,9 +65,11 @@ class WabenwattClient {
   reportUrl;
   whoamiUrl;
   get headers() {
+    var _a;
     return {
       Authorization: `Bearer ${this.options.token}`,
-      [CLIENT_HEADER]: this.options.marker
+      [CLIENT_HEADER]: this.options.marker,
+      "User-Agent": (_a = this.options.userAgent) != null ? _a : this.options.marker
     };
   }
   /**
@@ -148,6 +158,7 @@ async function errorFrom(response) {
   WHOAMI_URL,
   WabenwattClient,
   WabenwattError,
-  parseWhoami
+  parseWhoami,
+  userAgent
 });
 //# sourceMappingURL=client.js.map

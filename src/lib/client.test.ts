@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import { InvalidTokenError, WabenwattClient, WabenwattError, parseWhoami, type FetchFn } from './client';
+import { InvalidTokenError, WabenwattClient, WabenwattError, parseWhoami, userAgent, type FetchFn } from './client';
 
 interface Call {
     url: string;
@@ -26,6 +26,7 @@ describe('WabenwattClient.report', () => {
         expect(headers.Authorization).to.equal('Bearer tok');
         expect(headers['X-Wabenwatt-Client']).to.equal('wabenwatt-iobroker/0.1.0');
         expect(headers['Content-Type']).to.equal('application/json');
+        expect(headers['User-Agent']).to.equal('wabenwatt-iobroker/0.1.0');
         expect(calls[0].init.body).to.equal('{"powerW":5}');
     });
 
@@ -84,5 +85,16 @@ describe('parseWhoami', () => {
         expect(() => parseWhoami({ deviceType: 'wallbox', name: 'x' })).to.throw(WabenwattError);
         expect(() => parseWhoami({ deviceType: 'plant', name: 'x' })).to.throw(WabenwattError);
         expect(() => parseWhoami('nope')).to.throw(WabenwattError);
+    });
+});
+
+describe('userAgent', () => {
+    it('starts with the marker and names the host', () => {
+        expect(userAgent('wabenwatt-iobroker/0.1.0', '7.2.5', '22.12.0')).to.equal(
+            'wabenwatt-iobroker/0.1.0 (ioBroker js-controller/7.2.5; node/22.12.0)',
+        );
+        expect(userAgent('wabenwatt-iobroker/0.1.0', undefined, '22.12.0')).to.equal(
+            'wabenwatt-iobroker/0.1.0 (ioBroker; node/22.12.0)',
+        );
     });
 });

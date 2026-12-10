@@ -45,6 +45,7 @@ class Wabenwatt extends utils.Adapter {
   running = false;
   stopped = false;
   lastStatus;
+  controllerVersion;
   constructor(options = {}) {
     super({ ...options, name: "wabenwatt" });
     this.on("ready", this.onReady.bind(this));
@@ -59,6 +60,7 @@ class Wabenwatt extends utils.Adapter {
     return new import_client.WabenwattClient({
       token,
       marker: this.marker,
+      userAgent: (0, import_client.userAgent)(this.marker, this.controllerVersion, process.versions.node),
       // For local tests against a non-production API only.
       reportUrl: process.env.WABENWATT_REPORT_URL || void 0,
       whoamiUrl: process.env.WABENWATT_WHOAMI_URL || void 0
@@ -88,6 +90,7 @@ class Wabenwatt extends utils.Adapter {
   async onReady() {
     var _a;
     await this.setState("info.connection", false, true);
+    this.controllerVersion = await this.readControllerVersion();
     const token = ((_a = this.config.token) != null ? _a : "").trim();
     const config = this.readingConfig();
     const type = this.config.deviceType;
@@ -143,6 +146,16 @@ class Wabenwatt extends utils.Adapter {
       return;
     }
     this.timer = this.setInterval(() => void tick(), REPORT_INTERVAL_MS);
+  }
+  /** Version of the js-controller this instance runs on, for the User-Agent. */
+  async readControllerVersion() {
+    try {
+      const host = await this.getForeignObjectAsync(`system.host.${this.host}`);
+      const version = (host == null ? void 0 : host.common) && "installedVersion" in host.common ? host.common.installedVersion : void 0;
+      return typeof version === "string" ? version : void 0;
+    } catch {
+      return void 0;
+    }
   }
   dataPointSource() {
     return {

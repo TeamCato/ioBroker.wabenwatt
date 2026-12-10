@@ -33,12 +33,27 @@ export interface DeviceInfo {
     name: string;
 }
 
+/**
+ * "wabenwatt-iobroker/0.1.0 (ioBroker js-controller/7.2.5; node/22.12.0)": our
+ * marker first, so the platform recognises the adapter from the User-Agent
+ * alone, then what it runs on.
+ */
+export function userAgent(marker: string, controllerVersion: string | undefined, nodeVersion: string): string {
+    const host = [
+        controllerVersion ? `ioBroker js-controller/${controllerVersion}` : 'ioBroker',
+        `node/${nodeVersion}`,
+    ];
+    return `${marker} (${host.join('; ')})`;
+}
+
 export type FetchFn = (input: string, init: RequestInit) => Promise<Response>;
 
 export interface ClientOptions {
     token: string;
     /** Sent as X-Wabenwatt-Client, e.g. "wabenwatt-iobroker/0.1.0". */
     marker: string;
+    /** Sent as User-Agent; defaults to the marker. */
+    userAgent?: string;
     fetch?: FetchFn;
     reportUrl?: string;
     whoamiUrl?: string;
@@ -59,6 +74,7 @@ export class WabenwattClient {
         return {
             Authorization: `Bearer ${this.options.token}`,
             [CLIENT_HEADER]: this.options.marker,
+            'User-Agent': this.options.userAgent ?? this.options.marker,
         };
     }
 
