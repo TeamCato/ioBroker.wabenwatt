@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/lib/device-types.ts"],
+  "sourcesContent": ["// The device types a token can belong to, in the adapter's own vocabulary.\n// whoami calls a PV plant \"plant\"; the translation lives here and nowhere else\n// (lesson from the Home Assistant integration v0.3.1: comparing the two\n// vocabularies directly rejected every plant token).\nexport const DEVICE_TYPES = ['pv', 'battery', 'meter'] as const;\nexport type DeviceType = (typeof DEVICE_TYPES)[number];\n\n/** whoami's deviceType \u2192 adapter type. 'site' tokens report nothing. */\nexport const DEVICE_TYPE_BY_API_VALUE: Readonly<Record<string, DeviceType | 'site'>> = {\n    plant: 'pv',\n    battery: 'battery',\n    meter: 'meter',\n    site: 'site',\n};\n\n/** whoami's id field per type. */\nexport const ID_FIELD_BY_TYPE: Readonly<Record<DeviceType | 'site', string>> = {\n    pv: 'plantId',\n    battery: 'batteryId',\n    meter: 'meterId',\n    site: 'siteId',\n};\n\nexport function isDeviceType(value: unknown): value is DeviceType {\n    return typeof value === 'string' && (DEVICE_TYPES as readonly string[]).includes(value);\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAIO,MAAM,eAAe,CAAC,MAAM,WAAW,OAAO;AAI9C,MAAM,2BAA0E;AAAA,EACnF,OAAO;AAAA,EACP,SAAS;AAAA,EACT,OAAO;AAAA,EACP,MAAM;AACV;AAGO,MAAM,mBAAkE;AAAA,EAC3E,IAAI;AAAA,EACJ,SAAS;AAAA,EACT,OAAO;AAAA,EACP,MAAM;AACV;AAEO,SAAS,aAAa,OAAqC;AAC9D,SAAO,OAAO,UAAU,YAAa,aAAmC,SAAS,KAAK;AAC1F;",
+  "names": []
+}

@@ -1,0 +1,253 @@
+{
+    "i18n": true,
+    "type": "panel",
+    "items": {
+        "introText": {
+            "type": "staticText",
+            "text": "introText",
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12
+        },
+        "deviceType": {
+            "type": "select",
+            "label": "deviceType",
+            "options": [
+                { "label": "deviceTypePv", "value": "pv" },
+                { "label": "deviceTypeBattery", "value": "battery" },
+                { "label": "deviceTypeMeter", "value": "meter" }
+            ],
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "token": {
+            "type": "password",
+            "label": "token",
+            "help": "tokenHelp",
+            "visible": true,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "checkToken": {
+            "type": "sendTo",
+            "command": "checkToken",
+            "label": "checkToken",
+            "jsonData": "{\"token\": \"${data.token}\", \"deviceType\": \"${data.deviceType}\"}",
+            "showProcess": true,
+            "variant": "outlined",
+            "disabled": "!data.token",
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+
+        "pvHeader": {
+            "type": "header",
+            "text": "pvHeader",
+            "size": 4,
+            "hidden": "data.deviceType !== 'pv'",
+            "newLine": true
+        },
+        "pvStates": {
+            "type": "table",
+            "label": "pvStates",
+            "help": "pvStatesHelp",
+            "hidden": "data.deviceType !== 'pv'",
+            "noDelete": false,
+            "items": [
+                {
+                    "type": "objectId",
+                    "attr": "id",
+                    "title": "dataPoint",
+                    "width": "100%",
+                    "filter": false,
+                    "sort": false,
+                    "default": ""
+                }
+            ],
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 8,
+            "xl": 8
+        },
+
+        "batteryHeader": {
+            "type": "header",
+            "text": "batteryHeader",
+            "size": 4,
+            "hidden": "data.deviceType !== 'battery'",
+            "newLine": true
+        },
+        "batteryMode": {
+            "type": "select",
+            "label": "batteryMode",
+            "options": [
+                { "label": "batteryModeSigned", "value": "signed" },
+                { "label": "batteryModePair", "value": "pair" }
+            ],
+            "hidden": "data.deviceType !== 'battery'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "batteryState": {
+            "type": "objectId",
+            "label": "batteryState",
+            "help": "batteryStateHelp",
+            "hidden": "data.deviceType !== 'battery' || data.batteryMode === 'pair'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "batteryInvert": {
+            "type": "checkbox",
+            "label": "invertSign",
+            "help": "batteryInvertHelp",
+            "hidden": "data.deviceType !== 'battery' || data.batteryMode === 'pair'",
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "batteryChargeState": {
+            "type": "objectId",
+            "label": "batteryChargeState",
+            "hidden": "data.deviceType !== 'battery' || data.batteryMode !== 'pair'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "batteryDischargeState": {
+            "type": "objectId",
+            "label": "batteryDischargeState",
+            "hidden": "data.deviceType !== 'battery' || data.batteryMode !== 'pair'",
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "socState": {
+            "type": "objectId",
+            "label": "socState",
+            "help": "socStateHelp",
+            "hidden": "data.deviceType !== 'battery'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+
+        "meterHeader": {
+            "type": "header",
+            "text": "meterHeader",
+            "size": 4,
+            "hidden": "data.deviceType !== 'meter'",
+            "newLine": true
+        },
+        "meterMode": {
+            "type": "select",
+            "label": "meterMode",
+            "options": [
+                { "label": "meterModeSigned", "value": "signed" },
+                { "label": "meterModePair", "value": "pair" }
+            ],
+            "hidden": "data.deviceType !== 'meter'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "gridState": {
+            "type": "objectId",
+            "label": "gridState",
+            "help": "gridStateHelp",
+            "hidden": "data.deviceType !== 'meter' || data.meterMode === 'pair'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "gridInvert": {
+            "type": "checkbox",
+            "label": "invertSign",
+            "help": "gridInvertHelp",
+            "hidden": "data.deviceType !== 'meter' || data.meterMode === 'pair'",
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "gridImportState": {
+            "type": "objectId",
+            "label": "gridImportState",
+            "hidden": "data.deviceType !== 'meter' || data.meterMode !== 'pair'",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "gridExportState": {
+            "type": "objectId",
+            "label": "gridExportState",
+            "hidden": "data.deviceType !== 'meter' || data.meterMode !== 'pair'",
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+
+        "advancedHeader": {
+            "type": "header",
+            "text": "advancedHeader",
+            "size": 4,
+            "newLine": true
+        },
+        "maxAgeMinutes": {
+            "type": "number",
+            "label": "maxAgeMinutes",
+            "help": "maxAgeMinutesHelp",
+            "min": 0,
+            "max": 1440,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        }
+    }
+}

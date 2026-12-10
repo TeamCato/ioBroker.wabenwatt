@@ -1,0 +1,51 @@
+{
+    "cli": true,
+    "target": "directory",
+    "adapterName": "wabenwatt",
+    "title": "wabenwatt",
+    "description": "Reports the live power of your PV plant, home battery and grid meter to wabenwatt.de",
+    "keywords": [
+        "wabenwatt",
+        "solar",
+        "photovoltaics",
+        "pv",
+        "battery",
+        "grid meter",
+        "community"
+    ],
+    "expert": "yes",
+    "features": [
+        "adapter"
+    ],
+    "adminFeatures": [],
+    "type": "energy",
+    "startMode": "daemon",
+    "connectionType": "cloud",
+    "dataSource": "push",
+    "connectionIndicator": "yes",
+    "language": "TypeScript",
+    "nodeVersion": "20",
+    "adminUi": "json",
+    "tools": [
+        "ESLint",
+        "type checking"
+    ],
+    "eslintConfig": "official",
+    "i18n": "JSON",
+    "releaseScript": "yes",
+    "devServer": "local",
+    "devServerPort": 8081,
+    "indentation": "Space (4)",
+    "quotes": "single",
+    "es6class": "yes",
+    "authorName": "Dominik Heußen",
+    "authorGithub": "nikdom",
+    "authorEmail": "github@dominikheussen.de",
+    "gitRemoteProtocol": "HTTPS",
+    "gitCommit": "no",
+    "defaultBranch": "main",
+    "license": "MIT License",
+    "dependabot": "yes",
+    "creatorVersion": "3.1.5",
+    "replay": "/private/tmp/claude-501/s/539573391511/scratchpad/answers.json"
+}
