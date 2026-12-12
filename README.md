@@ -6,7 +6,7 @@
 ![Number of Installations](https://iobroker.live/badges/wabenwatt-installed.svg)
 **Tests:** ![Test and Release](https://github.com/TeamCato/ioBroker.wabenwatt/workflows/Test%20and%20Release/badge.svg)
 
-Reports the live power of your PV plant, home battery and grid meter to [wabenwatt.de](https://wabenwatt.de) once a minute. wabenwatt is a community map for solar power: it shows PV output live and anonymised on a honeycomb map, with public profiles, awards and rankings. *Deutsch weiter unten.*
+Reports the live power of your PV plant, home battery and grid meter to [wabenwatt.de](https://wabenwatt.de) once a minute. wabenwatt is a community map for solar power: it shows PV output live and anonymised on a honeycomb map, with public profiles, awards and rankings. A German guide is in [docs/de/README.md](docs/de/README.md).
 
 ## Setup
 
@@ -38,22 +38,15 @@ Every 60 seconds one value per device, nothing else: `powerW`, `batteryPowerW` (
 
 A revoked token stops the instance from reporting. Enter the current token from wabenwatt.de, the instance restarts with it.
 
-## Deutsch
-
-Meldet die aktuelle Leistung deiner PV-Anlage, deines Hausspeichers und deines Zählers jede Minute an [wabenwatt.de](https://wabenwatt.de).
-
-1. Gerät auf wabenwatt.de anlegen und den Token von der Seite des Geräts kopieren.
-2. Je Gerät eine Instanz dieses Adapters anlegen.
-3. In den Einstellungen den Gerätetyp wählen, Token einfügen, **Token prüfen** drücken.
-4. Datenpunkte wählen. Bei Steckersolar die AC-Leistung, bei einem Hybrid-Wechselrichter die DC-Leistung der Strings. Beim Hausspeicher erwartet wabenwatt positiv = Entladen, beim Zähler positiv = Bezug. Passt das Vorzeichen nicht, „Vorzeichen umkehren“ einschalten.
-
-Hat ein Datenpunkt keinen Wert oder ist er älter als das „Höchstalter eines Werts“, wird nichts gemeldet.
-
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- Releases are built and signed by GitHub Actions (npm provenance)
+
 ### 0.1.0 (2026-12-10)
 
 - First version: PV plant, home battery and grid meter

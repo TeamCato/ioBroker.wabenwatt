@@ -54,12 +54,15 @@ tests.integration(path.join(__dirname, '..'), {
                 });
                 await harness.states.setStateAsync('0_userdata.0.pv', { val: 1.25, ack: true });
                 await harness.changeAdapterConfig('wabenwatt', {
-                    native: { deviceType: 'pv', token: 'test-token', pvStates: [{ id: '0_userdata.0.pv' }] },
+                    native: {
+                        deviceType: 'pv',
+                        token: 'test-token',
+                        pvStates: [{ id: '0_userdata.0.pv' }],
+                        reportUrl: `http://127.0.0.1:${api.port}/report`,
+                        whoamiUrl: `http://127.0.0.1:${api.port}/whoami`,
+                    },
                 });
-                await harness.startAdapterAndWait(true, {
-                    WABENWATT_REPORT_URL: `http://127.0.0.1:${api.port}/report`,
-                    WABENWATT_WHOAMI_URL: `http://127.0.0.1:${api.port}/whoami`,
-                });
+                await harness.startAdapterAndWait(true);
 
                 expect(api.reports[0].body).to.deep.equal({ powerW: 1250 });
                 expect(api.reports[0].client).to.match(/^wabenwatt-iobroker\/\d+\.\d+\.\d+/);

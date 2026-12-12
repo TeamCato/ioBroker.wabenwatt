@@ -81,7 +81,7 @@
         ],
         "globalDependencies": [
             {
-                "admin": ">=7.0.23"
+                "admin": ">=7.6.17"
             }
         ],
         "messagebox": true
@@ -107,7 +107,9 @@
         "gridInvert": false,
         "gridImportState": "",
         "gridExportState": "",
-        "maxAgeMinutes": 15
+        "maxAgeMinutes": 15,
+        "reportUrl": "",
+        "whoamiUrl": ""
     },
     "objects": [],
     "instanceObjects": [

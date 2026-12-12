@@ -18,6 +18,9 @@ declare global {
             gridImportState: string;
             gridExportState: string;
             maxAgeMinutes: number;
+            /** Empty = production. Not in the admin UI, for local tests only. */
+            reportUrl: string;
+            whoamiUrl: string;
         }
     }
 }

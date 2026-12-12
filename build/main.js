@@ -62,8 +62,9 @@ class Wabenwatt extends utils.Adapter {
       marker: this.marker,
       userAgent: (0, import_client.userAgent)(this.marker, this.controllerVersion, process.versions.node),
       // For local tests against a non-production API only.
-      reportUrl: process.env.WABENWATT_REPORT_URL || void 0,
-      whoamiUrl: process.env.WABENWATT_WHOAMI_URL || void 0
+      // Not in the admin UI: only for tests against a local wabenwatt.
+      reportUrl: this.config.reportUrl || void 0,
+      whoamiUrl: this.config.whoamiUrl || void 0
     });
   }
   readingConfig() {
