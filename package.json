@@ -1,6 +1,6 @@
 {
   "name": "iobroker.wabenwatt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reports the live power of your PV plant, home battery and grid meter to wabenwatt.de",
   "author": {
     "name": "Dominik Heußen",

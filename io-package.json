@@ -1,229 +1,242 @@
 {
-    "common": {
-        "name": "wabenwatt",
-        "version": "0.1.0",
-        "news": {
-            "0.1.0": {
-                "en": "First version: PV plant, home battery and grid meter",
-                "de": "Erste Version: PV-Anlage, Hausspeicher und Zähler",
-                "ru": "Первая версия: солнечная установка, домашний аккумулятор и счётчик",
-                "pt": "Primeira versão: sistema fotovoltaico, bateria doméstica e contador",
-                "nl": "Eerste versie: pv-installatie, thuisaccu en meter",
-                "fr": "Première version : installation PV, batterie domestique et compteur",
-                "it": "Prima versione: impianto FV, batteria domestica e contatore",
-                "es": "Primera versión: instalación FV, batería doméstica y contador",
-                "pl": "Pierwsza wersja: instalacja PV, magazyn energii i licznik",
-                "uk": "Перша версія: сонячна установка, домашній акумулятор і лічильник",
-                "zh-cn": "第一版：光伏电站、家用电池和电表"
-            }
-        },
-        "titleLang": {
-            "en": "wabenwatt",
-            "de": "wabenwatt",
-            "ru": "wabenwatt",
-            "pt": "wabenwatt",
-            "nl": "wabenwatt",
-            "fr": "wabenwatt",
-            "it": "wabenwatt",
-            "es": "wabenwatt",
-            "pl": "wabenwatt",
-            "uk": "wabenwatt",
-            "zh-cn": "wabenwatt"
-        },
-        "desc": {
-            "en": "Reports the live power of your PV plant, home battery and grid meter to wabenwatt.de",
-            "de": "Meldet die aktuelle Leistung deiner PV-Anlage, deines Hausspeichers und deines Zählers an wabenwatt.de",
-            "ru": "Сообщает на wabenwatt.de о живой мощности вашей фотоэлектрической установки, домашней батареи и счетчика электроэнергии.",
-            "pt": "Relata a potência ativa de sua usina fotovoltaica, bateria doméstica e medidor de rede para wabenwatt.de",
-            "nl": "Rapporteert het live vermogen van uw PV-installatie, thuisaccu en netmeter aan wabenwatt.de",
-            "fr": "Signale la puissance réelle de votre installation photovoltaïque, de votre batterie domestique et de votre compteur de réseau à wabenwatt.de",
-            "it": "Segnala la potenza in tempo reale del tuo impianto fotovoltaico, della batteria domestica e del contatore di rete su wabenwatt.de",
-            "es": "Informa la potencia en vivo de su planta fotovoltaica, batería doméstica y medidor de red a wabenwatt.de",
-            "pl": "Raportuje aktualną moc Twojej elektrowni fotowoltaicznej, akumulatora domowego i licznika sieciowego na wabenwatt.de",
-            "uk": "Повідомляє поточну потужність вашої фотоелектричної установки, домашнього акумулятора та лічильника мережі на wabenwatt.de",
-            "zh-cn": "向 wabenwatt.de 报告您的光伏电站、家用电池和电网仪表的实时功率"
-        },
-        "authors": [
-            "Dominik Heußen <github@dominikheussen.de>"
-        ],
-        "keywords": [
-            "wabenwatt",
-            "solar",
-            "photovoltaics",
-            "pv",
-            "battery",
-            "grid meter",
-            "community"
-        ],
-        "licenseInformation": {
-            "type": "free",
-            "license": "MIT"
-        },
-        "platform": "Javascript/Node.js",
-        "icon": "wabenwatt.png",
-        "enabled": true,
-        "extIcon": "https://raw.githubusercontent.com/TeamCato/ioBroker.wabenwatt/main/admin/wabenwatt.png",
-        "readme": "https://github.com/TeamCato/ioBroker.wabenwatt/blob/main/README.md",
-        "loglevel": "info",
-        "tier": 3,
-        "mode": "daemon",
-        "type": "energy",
-        "compact": true,
-        "connectionType": "cloud",
-        "dataSource": "push",
-        "adminUI": {
-            "config": "json"
-        },
-        "dependencies": [
-            {
-                "js-controller": ">=6.0.11"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=7.6.17"
-            }
-        ],
-        "messagebox": true
+  "common": {
+    "name": "wabenwatt",
+    "version": "0.1.1",
+    "news": {
+      "0.1.1": {
+        "en": "Releases are built and signed by GitHub Actions (npm provenance)\nWithout a data point configured the instance stays inactive and logs one line\nA source that keeps switching between fresh and stale logs each change at most once an hour",
+        "de": "Releases wurden von GitHub Actions (npm) gebaut und signiert\nOhne Datenpunkt bleibt die Instanz inaktiv und loggt eine Zeile\nEine Quelle, die jedes Mal pro Stunde zwischen frischen und alten Logs wechselt",
+        "ru": "Релизы создаются и подписываются с помощью GitHub Actions (npm provenance)\nБез настройки точки данных инстанс остается неактивным и регистрирует одну строку.\nИсточник, который постоянно переключается между свежими и устаревшими журналами, каждое изменение не чаще одного раза в час",
+        "pt": "As versões são criadas e assinadas pelo GitHub Actions\nSem um data point configurado, a instância fica inativa e registra uma linha\nUma fonte que alterna registros novos e antigos no máximo uma vez por hora",
+        "nl": "De releases zijn gemaakt en ondertekend door GitHub Actions (npm provenance)\nZonder dat er een datapunt is geconfigureerd, blijft de instance inactief en wordt er één regel geregistreerd.\nEen bron die steeds wisselt tussen nieuwe en oude logboeken, elke wijziging, ten hoogste één keer per uur",
+        "fr": "Les sorties sont créées et signées par GitHub Actions (npm provenance)\nSans point de données configuré, l'instance reste inactive et enregistre une ligne\nUne source qui passe des journaux frais aux journaux périmés au plus une fois par heure",
+        "it": "Le release sono create e firmate da GitHub Actions (npm)\nSenza un data point configurato, l'istanza rimane inattiva e registra una riga\nUna fonte che passa dai log nuovi a quelli obsoleti ogni massimo una volta all'ora",
+        "es": "Los lanzamientos los crea y firma GitHub Actions (origen npm)\nSin un punto de datos configurado, la instancia permanece inactiva y graba una línea\nUna fuente que cambie entre registros nuevos y obsoletos, cada cambio como máximo una vez por hora",
+        "pl": "Wydania są tworzone i podpisywane przez GitHub Actions (pochodzenie npm)\nBez skonfigurowanego punktu danych instancja pozostaje nieaktywna i rejestruje jedną linię\nŹródło, które przełącza się między świeżymi i nieaktualnymi dziennikami co najwyżej raz na godzinę",
+        "uk": "Релізи побудовані та підписані за допомогою GitHub Actions (походження npm)\nБез налаштованої точки даних екземпляр залишається неактивним і реєструє один рядок\nДжерело, яке постійно перемикається між свіжими та несвіжими журналами кожної зміни не більше одного разу на годину",
+        "zh-cn": "版本由 GitHub Actions 构建和签名（npm 来源）\n如果未配置数据点，该实例将保持非活动状态并记录一行\n一个不断在新日志和陈旧日志之间切换的来源，每次更改最多每小时一次"
+      },
+      "0.1.0": {
+        "en": "First version: PV plant, home battery and grid meter",
+        "de": "Erste Version: PV-Anlage, Hausspeicher und Zähler",
+        "ru": "Первая версия: солнечная установка, домашний аккумулятор и счётчик",
+        "pt": "Primeira versão: sistema fotovoltaico, bateria doméstica e contador",
+        "nl": "Eerste versie: pv-installatie, thuisaccu en meter",
+        "fr": "Première version : installation PV, batterie domestique et compteur",
+        "it": "Prima versione: impianto FV, batteria domestica e contatore",
+        "es": "Primera versión: instalación FV, batería doméstica y contador",
+        "pl": "Pierwsza wersja: instalacja PV, magazyn energii i licznik",
+        "uk": "Перша версія: сонячна установка, домашній акумулятор і лічильник",
+        "zh-cn": "第一版：光伏电站、家用电池和电表"
+      }
     },
-    "encryptedNative": [
-        "token"
-    ],
-    "protectedNative": [
-        "token"
-    ],
-    "native": {
-        "deviceType": "pv",
-        "token": "",
-        "pvStates": [],
-        "batteryMode": "signed",
-        "batteryState": "",
-        "batteryInvert": false,
-        "batteryChargeState": "",
-        "batteryDischargeState": "",
-        "socState": "",
-        "meterMode": "signed",
-        "gridState": "",
-        "gridInvert": false,
-        "gridImportState": "",
-        "gridExportState": "",
-        "maxAgeMinutes": 15,
-        "reportUrl": "",
-        "whoamiUrl": ""
+    "titleLang": {
+      "en": "wabenwatt",
+      "de": "wabenwatt",
+      "ru": "wabenwatt",
+      "pt": "wabenwatt",
+      "nl": "wabenwatt",
+      "fr": "wabenwatt",
+      "it": "wabenwatt",
+      "es": "wabenwatt",
+      "pl": "wabenwatt",
+      "uk": "wabenwatt",
+      "zh-cn": "wabenwatt"
     },
-    "objects": [],
-    "instanceObjects": [
-        {
-            "_id": "info",
-            "type": "channel",
-            "common": {
-                "name": "Information"
-            },
-            "native": {}
+    "desc": {
+      "en": "Reports the live power of your PV plant, home battery and grid meter to wabenwatt.de",
+      "de": "Meldet die aktuelle Leistung deiner PV-Anlage, deines Hausspeichers und deines Zählers an wabenwatt.de",
+      "ru": "Сообщает на wabenwatt.de о живой мощности вашей фотоэлектрической установки, домашней батареи и счетчика электроэнергии.",
+      "pt": "Relata a potência ativa de sua usina fotovoltaica, bateria doméstica e medidor de rede para wabenwatt.de",
+      "nl": "Rapporteert het live vermogen van uw PV-installatie, thuisaccu en netmeter aan wabenwatt.de",
+      "fr": "Signale la puissance réelle de votre installation photovoltaïque, de votre batterie domestique et de votre compteur de réseau à wabenwatt.de",
+      "it": "Segnala la potenza in tempo reale del tuo impianto fotovoltaico, della batteria domestica e del contatore di rete su wabenwatt.de",
+      "es": "Informa la potencia en vivo de su planta fotovoltaica, batería doméstica y medidor de red a wabenwatt.de",
+      "pl": "Raportuje aktualną moc Twojej elektrowni fotowoltaicznej, akumulatora domowego i licznika sieciowego na wabenwatt.de",
+      "uk": "Повідомляє поточну потужність вашої фотоелектричної установки, домашнього акумулятора та лічильника мережі на wabenwatt.de",
+      "zh-cn": "向 wabenwatt.de 报告您的光伏电站、家用电池和电网仪表的实时功率"
+    },
+    "authors": [
+      "Dominik Heußen <github@dominikheussen.de>"
+    ],
+    "keywords": [
+      "wabenwatt",
+      "solar",
+      "photovoltaics",
+      "pv",
+      "battery",
+      "grid meter",
+      "community"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "wabenwatt.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/TeamCato/ioBroker.wabenwatt/main/admin/wabenwatt.png",
+    "readme": "https://github.com/TeamCato/ioBroker.wabenwatt/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 3,
+    "mode": "daemon",
+    "type": "energy",
+    "compact": true,
+    "connectionType": "cloud",
+    "dataSource": "push",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.17"
+      }
+    ],
+    "messagebox": true
+  },
+  "encryptedNative": [
+    "token"
+  ],
+  "protectedNative": [
+    "token"
+  ],
+  "native": {
+    "deviceType": "pv",
+    "token": "",
+    "pvStates": [],
+    "batteryMode": "signed",
+    "batteryState": "",
+    "batteryInvert": false,
+    "batteryChargeState": "",
+    "batteryDischargeState": "",
+    "socState": "",
+    "meterMode": "signed",
+    "gridState": "",
+    "gridInvert": false,
+    "gridImportState": "",
+    "gridExportState": "",
+    "maxAgeMinutes": 15,
+    "reportUrl": "",
+    "whoamiUrl": ""
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": "Last report accepted by wabenwatt",
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.status",
+      "type": "state",
+      "common": {
+        "name": "Status",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "states": {
+          "ok": "ok",
+          "sensor_unavailable": "sensor_unavailable",
+          "error": "error"
         },
-        {
-            "_id": "info.connection",
-            "type": "state",
-            "common": {
-                "name": "Last report accepted by wabenwatt",
-                "type": "boolean",
-                "role": "indicator.connected",
-                "read": true,
-                "write": false,
-                "def": false
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.status",
-            "type": "state",
-            "common": {
-                "name": "Status",
-                "type": "string",
-                "role": "text",
-                "read": true,
-                "write": false,
-                "states": {
-                    "ok": "ok",
-                    "sensor_unavailable": "sensor_unavailable",
-                    "error": "error"
-                },
-                "def": ""
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.lastReport",
-            "type": "state",
-            "common": {
-                "name": "Last successful report",
-                "type": "number",
-                "role": "value.time",
-                "read": true,
-                "write": false,
-                "def": 0
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.lastError",
-            "type": "state",
-            "common": {
-                "name": "Last error code",
-                "type": "string",
-                "role": "text",
-                "read": true,
-                "write": false,
-                "def": ""
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.lastErrorMessage",
-            "type": "state",
-            "common": {
-                "name": "Last error message",
-                "type": "string",
-                "role": "text",
-                "read": true,
-                "write": false,
-                "def": ""
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.blockingDataPoint",
-            "type": "state",
-            "common": {
-                "name": "Data point that blocked the last report",
-                "type": "string",
-                "role": "text",
-                "read": true,
-                "write": false,
-                "def": ""
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.device",
-            "type": "state",
-            "common": {
-                "name": "Device name on wabenwatt",
-                "type": "string",
-                "role": "info.name",
-                "read": true,
-                "write": false,
-                "def": ""
-            },
-            "native": {}
-        },
-        {
-            "_id": "reported",
-            "type": "channel",
-            "common": {
-                "name": "Last reported values"
-            },
-            "native": {}
-        }
-    ]
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastReport",
+      "type": "state",
+      "common": {
+        "name": "Last successful report",
+        "type": "number",
+        "role": "value.time",
+        "read": true,
+        "write": false,
+        "def": 0
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastError",
+      "type": "state",
+      "common": {
+        "name": "Last error code",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastErrorMessage",
+      "type": "state",
+      "common": {
+        "name": "Last error message",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.blockingDataPoint",
+      "type": "state",
+      "common": {
+        "name": "Data point that blocked the last report",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.device",
+      "type": "state",
+      "common": {
+        "name": "Device name on wabenwatt",
+        "type": "string",
+        "role": "info.name",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "reported",
+      "type": "channel",
+      "common": {
+        "name": "Last reported values"
+      },
+      "native": {}
+    }
+  ]
 }

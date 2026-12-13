@@ -43,7 +43,7 @@ A revoked token stops the instance from reporting. Enter the current token from 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.1 (2026-12-13)
 
 - Releases are built and signed by GitHub Actions (npm provenance)
 - Without a data point configured the instance stays inactive and logs one line
