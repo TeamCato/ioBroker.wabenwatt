@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/lib/log-throttle.ts"],
+  "sourcesContent": ["/**\n * Keeps a flapping source from filling the ioBroker log: a source that is\n * fresh one minute and stale the next would otherwise log every change.\n * Each kind of message is logged at its own level at most once per window;\n * repeats inside the window go to debug.\n */\nexport class LogThrottle {\n    private readonly lastLogged = new Map<string, number>();\n\n    constructor(private readonly windowMs: number) {}\n\n    /** Whether a message of this kind may be logged at its own level now. */\n    allow(kind: string, now: number): boolean {\n        const last = this.lastLogged.get(kind);\n        if (last !== undefined && now - last < this.windowMs) {\n            return false;\n        }\n        this.lastLogged.set(kind, now);\n        return true;\n    }\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAMO,MAAM,YAAY;AAAA,EAGrB,YAA6B,UAAkB;AAAlB;AAAA,EAAmB;AAAA,EAF/B,aAAa,oBAAI,IAAoB;AAAA;AAAA,EAKtD,MAAM,MAAc,KAAsB;AACtC,UAAM,OAAO,KAAK,WAAW,IAAI,IAAI;AACrC,QAAI,SAAS,UAAa,MAAM,OAAO,KAAK,UAAU;AAClD,aAAO;AAAA,IACX;AACA,SAAK,WAAW,IAAI,MAAM,GAAG;AAC7B,WAAO;AAAA,EACX;AACJ;",
+  "names": []
+}

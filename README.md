@@ -46,6 +46,8 @@ A revoked token stops the instance from reporting. Enter the current token from 
 ### **WORK IN PROGRESS**
 
 - Releases are built and signed by GitHub Actions (npm provenance)
+- Without a data point configured the instance stays inactive and logs one line
+- A source that keeps switching between fresh and stale logs each change at most once an hour
 
 ### 0.1.0 (2026-12-10)
 

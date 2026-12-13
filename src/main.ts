@@ -5,6 +5,7 @@
 
 import * as utils from '@iobroker/adapter-core';
 import { InvalidTokenError, WabenwattClient, userAgent } from './lib/client';
+import { LogThrottle } from './lib/log-throttle';
 import { isDeviceType, type DeviceType } from './lib/device-types';
 import type { DataPoint, DataPointSource, ReadingConfig, ReportPayload } from './lib/readings';
 import {
@@ -35,11 +36,16 @@ const REPORTED_STATES: Readonly<Record<DeviceType, { id: string; name: string; u
     meter: [{ id: 'gridPowerW', name: 'Reported grid power (positive = import)', unit: 'W', role: 'value.power' }],
 };
 
+// A source that keeps switching between fresh and stale logs each kind of
+// change at most once an hour; the states always show the current condition.
+const LOG_WINDOW_MS = 60 * 60_000;
+
 class Wabenwatt extends utils.Adapter {
     private timer: ioBroker.Interval | undefined;
     private running = false;
     private stopped = false;
     private lastStatus: Status | undefined;
+    private readonly logThrottle = new LogThrottle(LOG_WINDOW_MS);
     private controllerVersion: string | undefined;
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
@@ -92,7 +98,12 @@ class Wabenwatt extends utils.Adapter {
         const type = this.config.deviceType;
         const problems = configProblems(type, token, config);
         if (problems.length > 0 || !isDeviceType(type)) {
-            await this.fail('CONFIG_INCOMPLETE', `Configuration incomplete: ${problems.join('; ')}`);
+            // Inactive until configured: one line, and no report cycle runs.
+            await this.fail(
+                'CONFIG_INCOMPLETE',
+                `Not active until the configuration is complete: ${problems.join('; ')}`,
+                'warn',
+            );
             return;
         }
         const client = this.createClient(token);
@@ -216,7 +227,7 @@ class Wabenwatt extends utils.Adapter {
             // Last, so whoever watches the connection sees the other states already updated.
             await this.setState('info.connection', true, true);
             if (this.lastStatus !== STATUS_OK) {
-                this.log.info('Report accepted by wabenwatt');
+                this.logAt('accepted', 'info', 'Report accepted by wabenwatt');
             }
         } else if (result.error) {
             await this.setState('info.connection', false, true);
@@ -227,10 +238,14 @@ class Wabenwatt extends utils.Adapter {
             if (this.lastStatus === STATUS_ERROR) {
                 this.log.debug(message);
             } else {
-                this.log.warn(message);
+                this.logAt('failed', 'warn', message);
             }
         } else if (this.lastStatus !== result.status) {
-            this.log.info(`Not reporting: ${result.blockingId ?? 'a data point'} has no current value`);
+            this.logAt(
+                'unavailable',
+                'info',
+                `Not reporting: ${result.blockingId ?? 'a data point'} has no current value`,
+            );
         }
         this.lastStatus = result.status;
 
@@ -241,8 +256,17 @@ class Wabenwatt extends utils.Adapter {
         }
     }
 
-    private async fail(code: string, message: string): Promise<void> {
-        this.log.error(message);
+    /** Logs at the given level at most once per window and kind, otherwise at debug. */
+    private logAt(kind: string, level: 'info' | 'warn', message: string): void {
+        if (this.logThrottle.allow(kind, Date.now())) {
+            this.log[level](message);
+        } else {
+            this.log.debug(message);
+        }
+    }
+
+    private async fail(code: string, message: string, level: 'warn' | 'error' = 'error'): Promise<void> {
+        this.log[level](message);
         this.lastStatus = STATUS_ERROR;
         await this.setState('info.status', STATUS_ERROR, true);
         await this.setState('info.lastError', code, true);

@@ -23,6 +23,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var utils = __toESM(require("@iobroker/adapter-core"));
 var import_client = require("./lib/client");
+var import_log_throttle = require("./lib/log-throttle");
 var import_device_types = require("./lib/device-types");
 var import_reporter = require("./lib/reporter");
 const REPORT_INTERVAL_MS = 6e4;
@@ -40,11 +41,13 @@ const REPORTED_STATES = {
   ],
   meter: [{ id: "gridPowerW", name: "Reported grid power (positive = import)", unit: "W", role: "value.power" }]
 };
+const LOG_WINDOW_MS = 60 * 6e4;
 class Wabenwatt extends utils.Adapter {
   timer;
   running = false;
   stopped = false;
   lastStatus;
+  logThrottle = new import_log_throttle.LogThrottle(LOG_WINDOW_MS);
   controllerVersion;
   constructor(options = {}) {
     super({ ...options, name: "wabenwatt" });
@@ -97,7 +100,11 @@ class Wabenwatt extends utils.Adapter {
     const type = this.config.deviceType;
     const problems = (0, import_reporter.configProblems)(type, token, config);
     if (problems.length > 0 || !(0, import_device_types.isDeviceType)(type)) {
-      await this.fail("CONFIG_INCOMPLETE", `Configuration incomplete: ${problems.join("; ")}`);
+      await this.fail(
+        "CONFIG_INCOMPLETE",
+        `Not active until the configuration is complete: ${problems.join("; ")}`,
+        "warn"
+      );
       return;
     }
     const client = this.createClient(token);
@@ -210,7 +217,7 @@ class Wabenwatt extends utils.Adapter {
       }
       await this.setState("info.connection", true, true);
       if (this.lastStatus !== import_reporter.STATUS_OK) {
-        this.log.info("Report accepted by wabenwatt");
+        this.logAt("accepted", "info", "Report accepted by wabenwatt");
       }
     } else if (result.error) {
       await this.setState("info.connection", false, true);
@@ -220,10 +227,14 @@ class Wabenwatt extends utils.Adapter {
       if (this.lastStatus === import_reporter.STATUS_ERROR) {
         this.log.debug(message);
       } else {
-        this.log.warn(message);
+        this.logAt("failed", "warn", message);
       }
     } else if (this.lastStatus !== result.status) {
-      this.log.info(`Not reporting: ${(_b = result.blockingId) != null ? _b : "a data point"} has no current value`);
+      this.logAt(
+        "unavailable",
+        "info",
+        `Not reporting: ${(_b = result.blockingId) != null ? _b : "a data point"} has no current value`
+      );
     }
     this.lastStatus = result.status;
     if (result.stop) {
@@ -232,8 +243,16 @@ class Wabenwatt extends utils.Adapter {
       this.stopTimer();
     }
   }
-  async fail(code, message) {
-    this.log.error(message);
+  /** Logs at the given level at most once per window and kind, otherwise at debug. */
+  logAt(kind, level, message) {
+    if (this.logThrottle.allow(kind, Date.now())) {
+      this.log[level](message);
+    } else {
+      this.log.debug(message);
+    }
+  }
+  async fail(code, message, level = "error") {
+    this.log[level](message);
     this.lastStatus = import_reporter.STATUS_ERROR;
     await this.setState("info.status", import_reporter.STATUS_ERROR, true);
     await this.setState("info.lastError", code, true);
