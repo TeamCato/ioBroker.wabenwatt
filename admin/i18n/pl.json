@@ -2,6 +2,7 @@
     "advancedHeader": "Więcej",
     "batteryChargeState": "Moc ładowania",
     "batteryDischargeState": "Moc rozładowania",
+    "batteryPairHelp": "Znak nie ma znaczenia. Jeśli wabenwatt pokazuje ładowanie zamiast rozładowania, zamień oba punkty danych.",
     "batteryHeader": "Bateria domowa",
     "batteryInvertHelp": "Włącz, jeśli podczas ładowania Twój punkt danych jest dodatni",
     "batteryMode": "Moc baterii",

@@ -2,6 +2,7 @@
     "advancedHeader": "Meer",
     "batteryChargeState": "Laad vermogen",
     "batteryDischargeState": "Ontladingsvermogen",
+    "batteryPairHelp": "Het teken maakt niet uit. Toont wabenwatt laden in plaats van ontladen, verwissel dan de twee datapunten.",
     "batteryHeader": "Thuis batterij",
     "batteryInvertHelp": "Schakel in als uw datapunt positief is tijdens het opladen",
     "batteryMode": "Batterijvermogen",
