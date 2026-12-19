@@ -43,7 +43,7 @@ A revoked token stops the instance from reporting. Enter the current token from 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.2 (2026-12-19)
 
 - Settings explain what to do when charging and discharging are mixed up
 - Requires admin 7.6.20 or newer

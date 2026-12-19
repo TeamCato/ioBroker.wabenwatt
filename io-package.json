@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "wabenwatt",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "news": {
+      "0.1.2": {
+        "en": "Settings explain what to do when charging and discharging are mixed up\nRequires admin 7.6.20 or newer",
+        "de": "Einstellungen erklären, was zu tun ist, wenn Laden und Entladen sind\nBenötigt Admin 7.6.20 oder neuer",
+        "ru": "Настройки объясняют, что делать, если зарядка и разрядка смешиваются\nТребуется администратор 7.6.20 или новее",
+        "pt": "As configurações explicam o que fazer ao misturar carga e descarga\nRequer admin 7.6.20 ou maior",
+        "nl": "In de instellingen wordt uitgelegd wat u moet doen als opladen en ontladen door elkaar lopen\nVereist admin 7.6.20 of nieuwer",
+        "fr": "Les paramètres expliquent ce qu'il faut faire en cas de mélange de charge et de décharge\nNécessite admin 7.6.20 ou plus",
+        "it": "Le impostazioni spiegano cosa fare se carica e scarica sono confuse\nRichiede admin 7.6.20 o più",
+        "es": "Los ajustes explican qué hacer cuando la carga y la descarga se mezclan\nRequiere admin 7.6.20 o más",
+        "pl": "Ustawienia wyjaśniają, co zrobić, gdy ładowanie i rozładowywanie są mieszane\nWymaga administratora 7.6.20 lub nowszego",
+        "uk": "Налаштування пояснюють, що робити, коли зарядка та розрядка змішуються\nПотрібен адміністратор 7.6.20 або новіша версія",
+        "zh-cn": "设置说明了充电和放电混在一起时该怎么做\n需要管理员 7.6.20 或更高版本"
+      },
       "0.1.1": {
         "en": "Releases are built and signed by GitHub Actions (npm provenance)\nWithout a data point configured the instance stays inactive and logs one line\nA source that keeps switching between fresh and stale logs each change at most once an hour",
         "de": "Releases wurden von GitHub Actions (npm) gebaut und signiert\nOhne Datenpunkt bleibt die Instanz inaktiv und loggt eine Zeile\nEine Quelle, die jedes Mal pro Stunde zwischen frischen und alten Logs wechselt",
