@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "wabenwatt",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "news": {
+      "0.1.3": {
+        "en": "The German guide is linked in ioBroker\nChanging the device type keeps states that have custom settings such as history\nThe state of charge uses the role `value.battery`",
+        "de": "Der deutsche Guide ist in ioBroker verlinkt\nBeim Ändern des Gerätetyps bleiben benutzerdefinierte Werte wie Verlauf erhalten\nDer Ladezustand hat die Rolle `value.battery`",
+        "ru": "Руководство на немецком языке приведено в IOBroker\nПри изменении типа устройства сохраняются состояния с пользовательскими настройками, такими как история\nСостояние заряда использует роль `value.battery`",
+        "pt": "O guia alemão está no ioBroker\nAlterar o tipo de dispositivo mantém estados personalizados, como histórico\nO estado da carga usa a função `value.battery`",
+        "nl": "De Duitse gids is gelinkt in ioBroker\nAls u het apparaattype wijzigt, blijven staten behouden die aangepaste instellingen hebben, zoals de geschiedenis\nDe laadtoestand gebruikt de rol `value.battery`",
+        "fr": "Le guide allemand est lié à IOBroker\nChanger le type d'appareil permet de conserver des paramètres personnalisés tels que l'historique\nL'état de charge utilise le rôle « value.battery »",
+        "it": "La guida tedesca è link in IOBroker\nLa modifica del tipo di dispositivo mantiene le impostazioni come la cronologia\nLo stato di carica usa il ruolo `value.battery`",
+        "es": "La guía alemana está enlazada en IOBroker\nCambiar el tipo de dispositivo mantiene los estados con ajustes personalizados, como el historial\nEl estado de carga usa el rol `valor.batería`",
+        "pl": "Niemiecki przewodnik jest połączony w iOBroker\nZmiana typu urządzenia zachowuje stany, które mają niestandardowe ustawienia, takie jak historia\nStan naładowania wykorzystuje rolę „wartość.bateria”",
+        "uk": "Німецький посібник пов'язаний з IObroker\nЗміна типу пристрою зберігає стани, які мають власні налаштування, такі як історія\nСтан заряду використовує роль `значення.акумулятор`",
+        "zh-cn": "德国指南在 ioBroker 中链接\n更改设备类型会保留具有自定义设置（例如历史记录）的状态\n充电状态使用 “value.battery” 这个角色"
+      },
       "0.1.2": {
         "en": "Settings explain what to do when charging and discharging are mixed up\nRequires admin 7.6.20 or newer",
         "de": "Einstellungen erklären, was zu tun ist, wenn Laden und Entladen sind\nBenötigt Admin 7.6.20 oder neuer",

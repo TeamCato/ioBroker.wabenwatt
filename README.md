@@ -43,7 +43,7 @@ A revoked token stops the instance from reporting. Enter the current token from 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.3 (2026-12-19)
 
 - The German guide is linked in ioBroker
 - Changing the device type keeps states that have custom settings such as history
