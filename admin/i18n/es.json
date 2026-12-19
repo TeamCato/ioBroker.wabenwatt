@@ -2,6 +2,7 @@
     "advancedHeader": "Más",
     "batteryChargeState": "Carga de energía",
     "batteryDischargeState": "Poder de descarga",
+    "batteryPairHelp": "El signo no importa. Si wabenwatt muestra carga en lugar de descarga, intercambia los dos puntos de datos.",
     "batteryHeader": "Batería de casa",
     "batteryInvertHelp": "Enciéndelo si tu punto de datos es positivo mientras cargas",
     "batteryMode": "Energía de la batería",

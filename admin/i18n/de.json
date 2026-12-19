@@ -22,6 +22,7 @@
     "batteryInvertHelp": "Einschalten, wenn dein Datenpunkt beim Laden positiv ist",
     "batteryChargeState": "Ladeleistung",
     "batteryDischargeState": "Entladeleistung",
+    "batteryPairHelp": "Das Vorzeichen ist egal. Zeigt wabenwatt Laden statt Entladen, tausche die beiden Datenpunkte.",
     "socState": "Ladestand (optional)",
     "socStateHelp": "In Prozent",
     "meterHeader": "Zähler",

@@ -2,6 +2,7 @@
     "advancedHeader": "更多的",
     "batteryChargeState": "充电功率",
     "batteryDischargeState": "放电功率",
+    "batteryPairHelp": "正负号无关紧要。如果 wabenwatt 显示充电而不是放电，请交换这两个数据点。",
     "batteryHeader": "家用电池",
     "batteryInvertHelp": "如果充电时数据点为正则开启",
     "batteryMode": "电池电量",

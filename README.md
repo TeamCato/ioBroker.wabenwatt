@@ -15,7 +15,7 @@ Reports the live power of your PV plant, home battery and grid meter to [wabenwa
 3. In the instance settings pick the device type, paste the token and press **Check token**. The name shown is the device's name on wabenwatt.
 4. Pick the data points:
    - **PV plant:** for a plug-in plant the AC power, for a hybrid inverter the DC power of the strings (its AC value also contains what the battery delivers). Several data points are added up.
-   - **Home battery:** either one data point with sign (positive = discharging, otherwise turn on "Invert sign") or charge and discharge power separately. Optionally the state of charge in percent.
+   - **Home battery:** either one data point with sign (positive = discharging, otherwise turn on "Invert sign") or charge and discharge power separately. With separate values the sign does not matter. If wabenwatt shows charging instead of discharging, swap the two data points. Optionally the state of charge in percent.
    - **Grid meter:** either one data point with sign (positive = import, negative = export) or import and export power separately.
 
 Units are read from the data point: `W`, `kW`, `MW` and `mW` are converted, no unit counts as watts. Any other unit (`kWh`, `%` for power …) is a wrongly picked data point and stops the report with an error.
@@ -43,6 +43,11 @@ A revoked token stops the instance from reporting. Enter the current token from 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- Settings explain what to do when charging and discharging are mixed up
+- Requires admin 7.6.20 or newer
+
 ### 0.1.1 (2026-12-13)
 
 - Releases are built and signed by GitHub Actions (npm provenance)

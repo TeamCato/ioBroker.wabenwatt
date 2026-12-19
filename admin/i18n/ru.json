@@ -2,6 +2,7 @@
     "advancedHeader": "Более",
     "batteryChargeState": "Мощность заряда",
     "batteryDischargeState": "Мощность разряда",
+    "batteryPairHelp": "Знак не имеет значения. Если wabenwatt показывает зарядку вместо разрядки, поменяйте местами обе точки данных.",
     "batteryHeader": "Домашний аккумулятор",
     "batteryInvertHelp": "Включите, если ваша точка данных положительна во время зарядки.",
     "batteryMode": "Мощность аккумулятора",

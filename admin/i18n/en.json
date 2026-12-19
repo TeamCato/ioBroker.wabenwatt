@@ -22,6 +22,7 @@
     "batteryInvertHelp": "Turn on if your data point is positive while charging",
     "batteryChargeState": "Charge power",
     "batteryDischargeState": "Discharge power",
+    "batteryPairHelp": "The sign does not matter. If wabenwatt shows charging instead of discharging, swap the two data points.",
     "socState": "State of charge (optional)",
     "socStateHelp": "In percent",
     "meterHeader": "Grid meter",

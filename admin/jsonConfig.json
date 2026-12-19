@@ -132,6 +132,7 @@
         "batteryChargeState": {
             "type": "objectId",
             "label": "batteryChargeState",
+            "help": "batteryPairHelp",
             "hidden": "data.deviceType !== 'battery' || data.batteryMode !== 'pair'",
             "newLine": true,
             "xs": 12,
@@ -143,6 +144,7 @@
         "batteryDischargeState": {
             "type": "objectId",
             "label": "batteryDischargeState",
+            "help": "batteryPairHelp",
             "hidden": "data.deviceType !== 'battery' || data.batteryMode !== 'pair'",
             "xs": 12,
             "sm": 12,
