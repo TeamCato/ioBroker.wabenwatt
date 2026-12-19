@@ -35,6 +35,5 @@
     "socState": "充电状态（可选）",
     "socStateHelp": "以百分比表示",
     "token": "代币",
-    "tokenHelp": "在 wabenwatt.de 设备页面上",
-    "wabenwatt adapter settings": "wabenwatt 的适配器设置"
+    "tokenHelp": "在 wabenwatt.de 设备页面上"
 }

@@ -1,5 +1,4 @@
 {
-    "wabenwatt adapter settings": "Adapter settings for wabenwatt",
     "introText": "One instance per device: create one instance each for your PV plant, home battery and grid meter. You find the token on wabenwatt.de on the page of the device.",
     "deviceType": "Device type",
     "deviceTypePv": "PV plant",

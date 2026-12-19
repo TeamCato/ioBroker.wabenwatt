@@ -35,6 +35,5 @@
     "socState": "Stato di carica (facoltativo)",
     "socStateHelp": "In percentuale",
     "token": "Gettone",
-    "tokenHelp": "Su wabenwatt.de sulla pagina del dispositivo",
-    "wabenwatt adapter settings": "Impostazioni dell'adattatore per wabenwatt"
+    "tokenHelp": "Su wabenwatt.de sulla pagina del dispositivo"
 }

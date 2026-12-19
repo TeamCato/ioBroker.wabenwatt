@@ -35,6 +35,5 @@
     "socState": "Estado de carga (opcional)",
     "socStateHelp": "Em porcentagem",
     "token": "Símbolo",
-    "tokenHelp": "Em wabenwatt.de na página do dispositivo",
-    "wabenwatt adapter settings": "Configurações do adaptador para wabenwatt"
+    "tokenHelp": "Em wabenwatt.de na página do dispositivo"
 }

@@ -23,6 +23,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var utils = __toESM(require("@iobroker/adapter-core"));
 var import_client = require("./lib/client");
+var import_custom_settings = require("./lib/custom-settings");
 var import_log_throttle = require("./lib/log-throttle");
 var import_device_types = require("./lib/device-types");
 var import_reporter = require("./lib/reporter");
@@ -37,7 +38,7 @@ const REPORTED_STATES = {
       unit: "W",
       role: "value.power"
     },
-    { id: "socPercent", name: "Reported state of charge", unit: "%", role: "value.fill" }
+    { id: "socPercent", name: "Reported state of charge", unit: "%", role: "value.battery" }
   ],
   meter: [{ id: "gridPowerW", name: "Reported grid power (positive = import)", unit: "W", role: "value.power" }]
 };
@@ -64,7 +65,6 @@ class Wabenwatt extends utils.Adapter {
       token,
       marker: this.marker,
       userAgent: (0, import_client.userAgent)(this.marker, this.controllerVersion, process.versions.node),
-      // For local tests against a non-production API only.
       // Not in the admin UI: only for tests against a local wabenwatt.
       reportUrl: this.config.reportUrl || void 0,
       whoamiUrl: this.config.whoamiUrl || void 0
@@ -184,9 +184,18 @@ class Wabenwatt extends utils.Adapter {
         continue;
       }
       for (const state of states) {
-        if (await this.getObjectAsync(`reported.${state.id}`)) {
-          await this.delObjectAsync(`reported.${state.id}`);
+        const id = `reported.${state.id}`;
+        const obj = await this.getObjectAsync(id);
+        if (!obj) {
+          continue;
         }
+        if ((0, import_custom_settings.hasCustomSettings)(obj)) {
+          this.log.warn(
+            `Keeping ${this.namespace}.${id}: it has custom settings (e.g. history), but is no longer updated`
+          );
+          continue;
+        }
+        await this.delObjectAsync(id);
       }
     }
     for (const state of REPORTED_STATES[type]) {

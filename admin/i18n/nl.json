@@ -35,6 +35,5 @@
     "socState": "Laadstatus (optioneel)",
     "socStateHelp": "In procenten",
     "token": "Token",
-    "tokenHelp": "Op wabenwatt.de op de pagina van het apparaat",
-    "wabenwatt adapter settings": "Adapterinstellingen voor wabenwatt"
+    "tokenHelp": "Op wabenwatt.de op de pagina van het apparaat"
 }

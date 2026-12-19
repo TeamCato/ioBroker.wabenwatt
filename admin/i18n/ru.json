@@ -35,6 +35,5 @@
     "socState": "Уровень заряда (необязательно)",
     "socStateHelp": "В процентах",
     "token": "Токен",
-    "tokenHelp": "На wabenwatt.de на странице устройства",
-    "wabenwatt adapter settings": "Настройки адаптера для вабенватта"
+    "tokenHelp": "На wabenwatt.de на странице устройства"
 }
