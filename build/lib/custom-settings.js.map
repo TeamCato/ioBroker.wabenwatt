@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/lib/custom-settings.ts"],
+  "sourcesContent": ["/**\n * Whether the user attached settings of other adapters (history, InfluxDB, \u2026)\n * to an object. Deleting such an object would lose them for good.\n */\nexport function hasCustomSettings(obj: ioBroker.Object): boolean {\n    const custom: unknown = obj.common.custom;\n    return typeof custom === 'object' && custom !== null && Object.values(custom).some(Boolean);\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAIO,SAAS,kBAAkB,KAA+B;AAC7D,QAAM,SAAkB,IAAI,OAAO;AACnC,SAAO,OAAO,WAAW,YAAY,WAAW,QAAQ,OAAO,OAAO,MAAM,EAAE,KAAK,OAAO;AAC9F;",
+  "names": []
+}

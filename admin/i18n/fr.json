@@ -35,6 +35,5 @@
     "socState": "État de charge (facultatif)",
     "socStateHelp": "En pourcentage",
     "token": "Jeton",
-    "tokenHelp": "Sur wabenwatt.de sur la page de l'appareil",
-    "wabenwatt adapter settings": "Paramètres de l'adaptateur pour Wabenwatt"
+    "tokenHelp": "Sur wabenwatt.de sur la page de l'appareil"
 }

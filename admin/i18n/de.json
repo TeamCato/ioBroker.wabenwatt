@@ -1,5 +1,4 @@
 {
-    "wabenwatt adapter settings": "Adapter-Einstellungen für wabenwatt",
     "introText": "Eine Instanz je Gerät: Leg für PV-Anlage, Hausspeicher und Zähler je eine eigene Instanz an. Den Token findest du auf wabenwatt.de auf der Seite des jeweiligen Geräts.",
     "deviceType": "Gerätetyp",
     "deviceTypePv": "PV-Anlage",

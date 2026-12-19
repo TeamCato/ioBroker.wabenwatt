@@ -110,6 +110,10 @@
         "admin": ">=7.6.20"
       }
     ],
+    "docs": {
+      "en": "README.md",
+      "de": "docs/de/README.md"
+    },
     "messagebox": true
   },
   "encryptedNative": [

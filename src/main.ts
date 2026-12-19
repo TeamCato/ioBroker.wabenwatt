@@ -5,6 +5,7 @@
 
 import * as utils from '@iobroker/adapter-core';
 import { InvalidTokenError, WabenwattClient, userAgent } from './lib/client';
+import { hasCustomSettings } from './lib/custom-settings';
 import { LogThrottle } from './lib/log-throttle';
 import { isDeviceType, type DeviceType } from './lib/device-types';
 import type { DataPoint, DataPointSource, ReadingConfig, ReportPayload } from './lib/readings';
@@ -21,7 +22,8 @@ import {
 const REPORT_INTERVAL_MS = 60_000;
 const REVOKED_MESSAGE = 'The token is unknown or was revoked. Enter the current token from wabenwatt.de.';
 
-// The reported value states per device type; the others are removed when the type changes.
+// The reported value states per device type; when the type changes, the others are
+// removed unless the user attached custom settings to them.
 const REPORTED_STATES: Readonly<Record<DeviceType, { id: string; name: string; unit: string; role: string }[]>> = {
     pv: [{ id: 'powerW', name: 'Reported PV power', unit: 'W', role: 'value.power' }],
     battery: [
@@ -31,7 +33,7 @@ const REPORTED_STATES: Readonly<Record<DeviceType, { id: string; name: string; u
             unit: 'W',
             role: 'value.power',
         },
-        { id: 'socPercent', name: 'Reported state of charge', unit: '%', role: 'value.fill' },
+        { id: 'socPercent', name: 'Reported state of charge', unit: '%', role: 'value.battery' },
     ],
     meter: [{ id: 'gridPowerW', name: 'Reported grid power (positive = import)', unit: 'W', role: 'value.power' }],
 };
@@ -64,7 +66,6 @@ class Wabenwatt extends utils.Adapter {
             token,
             marker: this.marker,
             userAgent: userAgent(this.marker, this.controllerVersion, process.versions.node),
-            // For local tests against a non-production API only.
             // Not in the admin UI: only for tests against a local wabenwatt.
             reportUrl: this.config.reportUrl || undefined,
             whoamiUrl: this.config.whoamiUrl || undefined,
@@ -191,9 +192,18 @@ class Wabenwatt extends utils.Adapter {
                 continue;
             }
             for (const state of states) {
-                if (await this.getObjectAsync(`reported.${state.id}`)) {
-                    await this.delObjectAsync(`reported.${state.id}`);
+                const id = `reported.${state.id}`;
+                const obj = await this.getObjectAsync(id);
+                if (!obj) {
+                    continue;
                 }
+                if (hasCustomSettings(obj)) {
+                    this.log.warn(
+                        `Keeping ${this.namespace}.${id}: it has custom settings (e.g. history), but is no longer updated`,
+                    );
+                    continue;
+                }
+                await this.delObjectAsync(id);
             }
         }
         for (const state of REPORTED_STATES[type]) {
